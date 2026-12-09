@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:                  # blank 1: run when code is pushed
+  pull_request:                  # blank 2: run when a pull request is opened or updated
+
+jobs:
+  test:
+    runs-on: ubuntu-latest        # a fresh Linux machine from GitHub
+
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Run tests
+        run: pytest             # blank 3: the command you've been running
