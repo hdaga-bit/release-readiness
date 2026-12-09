@@ -19,3 +19,4 @@ def test_unknown_path():
     response = client.get("/unknown_path")
     assert response.status_code == 404
     assert response.json() == {"detail":"Not Found"}
+    print(dir(response))
